@@ -135,8 +135,6 @@ td, th {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-
 .menu-scroll-float{
     position: fixed;
     left: 0px;
@@ -168,8 +166,36 @@ td, th {
 	.section id "govsp-rodape" {
      bg:gray:#6c757d
 	}
+	.site-footer {
+      background-color: #1a1a2e;
+      color: #e0e0e0;
+      padding: 20px 15px;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin-top: auto;
+    }
 
-  	</style>
+    .footer-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .visitor-counter {
+      background-color: #16213e;
+      border: 1px solid #0f3460;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      color: #4ecca3;
+      letter-spacing: 0.5px;
+    }
+</style>
 </head>
   <body>
   <div class="bg-cinza">
@@ -288,6 +314,28 @@ Matrícula / Rematrícula / Transferência Escolar<target="_blank"></a></td>
 </table>
        </tbody>
     </div>
- </body>
- </html>
-	 
+<footer class="site-footer">
+    <div class="footer-container">
+      <p>&copy; <span id="ano-atual"></span> Seu Site. Todos os direitos reservados.</p>
+      
+      <div class="visitor-counter">
+        👁️ Visitas: <span id="contador-visitas">0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Atualiza o ano automaticamente
+    document.getElementById('ano-atual').textContent = new Date().getFullYear();
+
+    // Contador de visitantes (salvo no navegador)
+    let visitas = localStorage.getItem('contador_visitas');
+    visitas = visitas ? parseInt(visitas, 10) + 1 : 1;
+    localStorage.setItem('contador_visitas', visitas);
+
+    // Exibe o número formatado (ex: 1.250)
+    document.getElementById('contador-visitas').textContent = visitas.toLocaleString('pt-BR');
+  </script>
+
+</body>
+</html>
